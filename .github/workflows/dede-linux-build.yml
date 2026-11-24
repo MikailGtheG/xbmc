@@ -22,7 +22,15 @@ jobs:
     timeout-minutes: 180
     container: debian:trixie
     steps:
+      - name: Install Git before checkout
+        shell: bash
+        run: |
+          set -euo pipefail
+          apt-get update
+          apt-get install -y --no-install-recommends git ca-certificates
       - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
       - name: Install Kodi build dependencies
         shell: bash
         run: |
